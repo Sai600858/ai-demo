@@ -195,7 +195,7 @@ The script executes one successful confirmation and one intentional pre-scheduli
 
 ## 16. Known Limitations
 
-- **Credentials not yet configured in this environment:** no `OPENAI_API_KEY` or `LANGSMITH_API_KEY` is present in `.env`, so live LLM extraction and hosted LangSmith traces still need to be run once keys are supplied.
+- **Credentials status:** live Gemini (`gemini-3.5-flash-lite` via Google's OpenAI-compatible endpoint) is verified end-to-end (`docs/live-gemini-verification.json`). LangSmith tracing still needs a valid key with workspace permissions (`403 Forbidden` returned on US and EU endpoints).
 - Simulated text/DTMF turns per run; no live PSTN calls or streaming STT/TTS.
 - Lexical retrieval rather than multilingual embeddings (appropriate for the 6-item FAQ).
 - Global PostgreSQL advisory lock (`pg_advisory_xact_lock(719381)`) serializes writes for simplicity.

@@ -17,11 +17,16 @@
   - Follow-up usability polish applied in `app.py`: clarified metric labels (`Active visits`, `Confirmed`, `Pending`, `Needs review`, `Open slots`, `Waitlist`) with tooltips distinguishing `human_review` visits (3) from `handoff=true` audit records (5, which include clarifications).
 - **Security scan**: zero hardcoded API keys or `eval`/`exec` calls; `.env` is absent and excluded in `.gitignore`.
 
+- **Live Gemini LLM verification (`gemini-3.5-flash-lite` via Google's OpenAI-compatible endpoint)** — saved in `docs/live-gemini-verification.json`:
+  - **5/5 bilingual extractions** returned `mode: "llm"` (no fallback): English confirm, Hindi reschedule (`पानी लीक`, `मंदिर`, `16:00-18:00`), urgent burning smell, vague timing, and Hinglish (`no power`, `स्कूल`, `11:00-13:00`, `language: "mixed"`).
+  - **Grounded RAG**: fixed `RAG_PROMPT` in `repairflow/rag.py` to request the *complete retrieved evidence text verbatim, including all sentences* (Gemini previously truncated `FAQ-01` to its first sentence). After the fix, both `FAQ-01` (`INR 299`) and `PRICE-01` (`INR 399`) returned `generation_mode: "llm_grounded"`, while `"How much will the repair cost?"` escalated with `handoff: true`, `source_ids: []`, and `generation_mode: "no_evidence"`.
+  - **8/8 mandatory scenarios** passed end-to-end through LangGraph using live Gemini (`extraction_modes: ["llm"]` on all 6 free-text scenarios).
+  - **Hindi reschedule (`V03`)** passed live with `status: "rescheduled"`, `waitlist_filled: "WL-W01"`, `extraction_modes: ["llm"]`.
+
 ## Blocked by Account / Key Permissions (Not Verified Live)
 
-- **LangSmith traces**: Attempted real execution of `python -m scripts.trace_demo` with the locally configured `LANGSMITH_API_KEY` (`lsv2_...`) and `LANGSMITH_TRACING=true`. Both `https://api.smith.langchain.com` and `https://eu.api.smith.langchain.com` returned **`HTTP 403 Forbidden`** on ingest and read endpoints. No trace URLs were fabricated. Fix the key permissions/validity (or workspace ID) in LangSmith and re-run `python -m scripts.trace_demo`.
-- **Live LLM extraction & RAG generation**: Attempted real `gpt-4o-mini` calls with the locally configured `OPENAI_API_KEY` (`REPAIRFLOW_LLM=llm`). OpenAI returned **`HTTP 429 credit_balance_exhausted`** (*"You have no credits remaining"*). Crucially, the fallback path worked end-to-end live: all 4 extraction tests returned exact validated JSON via `rules_fallback:OpenAIRateLimitError`, and RAG returned `FAQ-01` via `verbatim_fallback:OpenAIRateLimitError` while escalating `"How much will the repair cost?"` with `handoff=true`.
+- **LangSmith traces**: Attempted real execution of `python -m scripts.trace_demo` with the locally configured `LANGSMITH_API_KEY` (`lsv2_...`) and `LANGSMITH_TRACING=true`. Both US (`https://api.smith.langchain.com`) and EU (`https://eu.api.smith.langchain.com`) `/info` endpoints returned `200`, while `/workspaces`, `/sessions`, `/runs/multipart`, and `/runs/{id}` all returned **`HTTP 403 Forbidden`**. No trace URLs were fabricated. Issue a fresh LangSmith API key with workspace ingest/read permissions, update `LANGSMITH_API_KEY` in `.env`, and re-run `python -m scripts.trace_demo`.
 
 ## Full Suite Re-run
 
-- `REPAIRFLOW_TEST_LIVE_PG=1 REPAIRFLOW_LLM=rules LANGSMITH_TRACING=false python -m pytest tests -q`: **37 passed in 10.59s** (`docs/pytest-results.txt`).
+- `REPAIRFLOW_TEST_LIVE_PG=1 REPAIRFLOW_LLM=rules LANGSMITH_TRACING=false python -m pytest tests -q`: **37 passed** (`docs/pytest-results.txt`).

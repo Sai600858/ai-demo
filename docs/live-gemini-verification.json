@@ -1,0 +1,142 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/",
+  "rag": [
+    {
+      "question": "What is the inspection fee?",
+      "result": {
+        "answer": "The mock inspection fee is INR 299. It covers diagnosis only, not parts or repair labour.",
+        "source_ids": [
+          "FAQ-01"
+        ],
+        "handoff": false,
+        "generation_mode": "llm_grounded"
+      }
+    },
+    {
+      "question": "What is the basic cleaning charge?",
+      "result": {
+        "answer": "The mock price list lists basic filter cleaning at INR 399, excluding replacements.",
+        "source_ids": [
+          "PRICE-01"
+        ],
+        "handoff": false,
+        "generation_mode": "llm_grounded"
+      }
+    },
+    {
+      "question": "How much will the repair cost?",
+      "result": {
+        "answer": "The final repair cost depends on diagnosis, required parts, and labour. I cannot quote a repair price without inspection, so a human coordinator will follow up.",
+        "source_ids": [],
+        "handoff": true,
+        "generation_mode": "no_evidence"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "case": "1 · Wrong key",
+      "expected": "invalid_retry",
+      "actual": "invalid_retry",
+      "passed": true,
+      "extraction_modes": [],
+      "handoff": false,
+      "reason": "Invalid DTMF; preserve slot and request 1, 2 or 3."
+    },
+    {
+      "case": "2 · No answer",
+      "expected": "retry",
+      "actual": "retry",
+      "passed": true,
+      "extraction_modes": [],
+      "handoff": false,
+      "reason": "No answer; preserve reservation and retry once before the visit."
+    },
+    {
+      "case": "3 · Confirmation withdrawn",
+      "expected": "clarification",
+      "actual": "clarification",
+      "passed": true,
+      "extraction_modes": [
+        "llm"
+      ],
+      "handoff": true,
+      "reason": "Confirmation withdrawn; original slot held pending a precise replacement or cancellation."
+    },
+    {
+      "case": "4 · Vague timing",
+      "expected": "clarification",
+      "actual": "clarification",
+      "passed": true,
+      "extraction_modes": [
+        "llm"
+      ],
+      "handoff": true,
+      "reason": "Vague time; ask for one exact service window before changing schedule."
+    },
+    {
+      "case": "5 · Full slot",
+      "expected": "slot_full",
+      "actual": "slot_full",
+      "passed": true,
+      "extraction_modes": [
+        "llm"
+      ],
+      "handoff": false,
+      "reason": "Requested window is full; offer available alternatives without changing reservation."
+    },
+    {
+      "case": "6 · Burning smell",
+      "expected": "urgent_handoff",
+      "actual": "urgent_handoff",
+      "passed": true,
+      "extraction_modes": [
+        "llm"
+      ],
+      "handoff": true,
+      "reason": "Potential appliance hazard; coordinator must intervene."
+    },
+    {
+      "case": "7 · Unknown repair cost",
+      "expected": "human_handoff",
+      "actual": "human_handoff",
+      "passed": true,
+      "extraction_modes": [
+        "llm"
+      ],
+      "handoff": true,
+      "reason": "FAQ has no verified answer; coordinator must follow up."
+    },
+    {
+      "case": "8 · Do not call",
+      "expected": "opt_out",
+      "actual": "opt_out",
+      "passed": true,
+      "extraction_modes": [
+        "llm"
+      ],
+      "handoff": true,
+      "reason": "Customer revoked consent; future automated calls blocked; booking retained for manual follow-up."
+    }
+  ],
+  "hindi_reschedule": {
+    "status": "rescheduled",
+    "waitlist_filled": "WL-W01",
+    "extraction_modes": [
+      "llm"
+    ],
+    "details": {
+      "intent": "confirm",
+      "appliance_problem": "चालू नहीं",
+      "landmark": "शिवाजी चौक",
+      "preferred_slot": "16:00-18:00",
+      "vague_time": false,
+      "language": "hi",
+      "question": null,
+      "urgent": false,
+      "opt_out": false,
+      "clarification_needed": []
+    }
+  }
+}
