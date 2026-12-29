@@ -1,0 +1,72 @@
+[
+  {
+    "visit_id": "V01",
+    "status": "confirmed",
+    "reason": "Complete details collected; original service window confirmed.",
+    "handoff": false,
+    "waitlist_filled": null
+  },
+  {
+    "visit_id": "V02",
+    "status": "cancelled",
+    "reason": "Customer cancelled; freed slot assigned to first eligible pre-consenting waitlist customer.",
+    "handoff": false,
+    "waitlist_filled": "WL-W01"
+  },
+  {
+    "visit_id": "V03",
+    "status": "rescheduled",
+    "reason": "Confirmed exact replacement; previous slot released and waitlist checked.",
+    "handoff": false,
+    "waitlist_filled": "WL-W03"
+  },
+  {
+    "visit_id": "V04",
+    "status": "invalid_retry",
+    "reason": "Invalid DTMF; preserve slot and request 1, 2 or 3.",
+    "handoff": false,
+    "waitlist_filled": null
+  },
+  {
+    "visit_id": "V05",
+    "status": "retry",
+    "reason": "No answer; preserve reservation and retry once before the visit.",
+    "handoff": false,
+    "waitlist_filled": null
+  },
+  {
+    "visit_id": "V06",
+    "status": "clarification",
+    "reason": "Confirmation withdrawn; original slot held pending a precise replacement or cancellation.",
+    "handoff": true,
+    "waitlist_filled": null
+  },
+  {
+    "visit_id": "V07",
+    "status": "clarification",
+    "reason": "Vague time; ask for one exact service window before changing schedule.",
+    "handoff": true,
+    "waitlist_filled": null
+  },
+  {
+    "visit_id": "V08",
+    "status": "urgent_handoff",
+    "reason": "Potential appliance hazard; coordinator must intervene.",
+    "handoff": true,
+    "waitlist_filled": null
+  },
+  {
+    "visit_id": "V09",
+    "status": "human_handoff",
+    "reason": "FAQ has no verified answer; coordinator must follow up.",
+    "handoff": true,
+    "waitlist_filled": null
+  },
+  {
+    "visit_id": "V10",
+    "status": "opt_out",
+    "reason": "Customer revoked consent; future automated calls blocked; booking retained for manual follow-up.",
+    "handoff": true,
+    "waitlist_filled": null
+  }
+]

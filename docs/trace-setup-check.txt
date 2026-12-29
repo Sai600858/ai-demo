@@ -1,0 +1,1 @@
+Set LANGSMITH_API_KEY and LANGSMITH_TRACING=true in .env before running. No traces created.

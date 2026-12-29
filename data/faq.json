@@ -1,0 +1,32 @@
+[
+  {
+    "id": "FAQ-01",
+    "keywords": ["visit fee", "inspection", "diagnostic", "visit charge", "inspection fee", "जांच शुल्क", "विजिट फीस"],
+    "answer": "The mock inspection fee is INR 299. It covers diagnosis only, not parts or repair labour."
+  },
+  {
+    "id": "FAQ-02",
+    "keywords": ["cancellation", "cancel fee", "cancellation fee", "रद्द शुल्क"],
+    "answer": "Cancellation of tomorrow's appointment is free in this mock policy."
+  },
+  {
+    "id": "FAQ-03",
+    "keywords": ["payment method", "pay", "upi", "cash", "payment", "भुगतान"],
+    "answer": "The mock service accepts UPI and cash after the visit."
+  },
+  {
+    "id": "FAQ-04",
+    "keywords": ["warranty", "guarantee", "वारंटी"],
+    "answer": "Mock labour warranty is 30 days for completed repairs; parts warranty depends on the part."
+  },
+  {
+    "id": "FAQ-05",
+    "keywords": ["working hours", "service hours", "time windows", "slots", "समय"],
+    "answer": "Service windows are 09:00-11:00, 11:00-13:00, 14:00-16:00 and 16:00-18:00 IST, subject to availability."
+  },
+  {
+    "id": "PRICE-01",
+    "keywords": ["cleaning price", "cleaning fee", "cleaning charge", "basic cleaning", "filter cleaning", "filter cleaning fee", "फिल्टर सफाई", "सफाई शुल्क"],
+    "answer": "The mock price list lists basic filter cleaning at INR 399, excluding replacements."
+  }
+]

@@ -1,0 +1,127 @@
+﻿              List of relations
+ Schema |      Name      | Type  |   Owner    
+--------+----------------+-------+------------
+ public | audit_outbox   | table | repairflow
+ public | call_responses | table | repairflow
+ public | call_runs      | table | repairflow
+ public | customers      | table | repairflow
+ public | technicians    | table | repairflow
+ public | visits         | table | repairflow
+ public | waiting_list   | table | repairflow
+(7 rows)
+
+              List of relations
+ Schema |      Name      | Type |   Owner    
+--------+----------------+------+------------
+ public | final_schedule | view | repairflow
+(1 row)
+
+                 Table "public.visits"
+    Column     | Type | Collation | Nullable | Default 
+---------------+------+-----------+----------+---------
+ id            | text |           | not null | 
+ customer_id   | text |           | not null | 
+ technician_id | text |           | not null | 
+ service_date  | date |           | not null | 
+ slot          | text |           | not null | 
+ appliance     | text |           | not null | 
+ status        | text |           | not null | 
+ problem       | text |           |          | 
+ landmark      | text |           |          | 
+Indexes:
+    "visits_pkey" PRIMARY KEY, btree (id)
+    "idx_visits_date_status" btree (service_date, status)
+    "one_customer_visit" UNIQUE, btree (customer_id, service_date) WHERE status <> 'cancelled'::text
+    "one_technician_slot" UNIQUE, btree (technician_id, service_date, slot) WHERE status <> 'cancelled'::text
+Check constraints:
+    "visits_slot_check" CHECK (slot = ANY (ARRAY['09:00-11:00'::text, '11:00-13:00'::text, '14:00-16:00'::text, '16:00-18:00'::text]))
+    "visits_status_check" CHECK (status = ANY (ARRAY['booked'::text, 'confirmed'::text, 'pending'::text, 'human_review'::text, 'cancelled'::text, 'waitlist_booked'::text]))
+Foreign-key constraints:
+    "visits_customer_id_fkey" FOREIGN KEY (customer_id) REFERENCES customers(id)
+    "visits_technician_id_fkey" FOREIGN KEY (technician_id) REFERENCES technicians(id)
+Referenced by:
+    TABLE "call_runs" CONSTRAINT "call_runs_visit_id_fkey" FOREIGN KEY (visit_id) REFERENCES visits(id)
+
+                       Table "public.audit_outbox"
+    Column    |           Type           | Collation | Nullable | Default 
+--------------+--------------------------+-----------+----------+---------
+ request_id   | text                     |           | not null | 
+ document     | jsonb                    |           | not null | 
+ attempts     | integer                  |           | not null | 0
+ last_error   | text                     |           |          | 
+ delivered_at | timestamp with time zone |           |          | 
+Indexes:
+    "audit_outbox_pkey" PRIMARY KEY, btree (request_id)
+    "idx_audit_outbox_pending" btree (request_id) WHERE delivered_at IS NULL
+Foreign-key constraints:
+    "audit_outbox_request_id_fkey" FOREIGN KEY (request_id) REFERENCES call_runs(request_id)
+
+                       Table "public.call_responses"
+    Column     |           Type           | Collation | Nullable | Default 
+---------------+--------------------------+-----------+----------+---------
+ request_id    | text                     |           | not null | 
+ sequence      | integer                  |           | not null | 
+ response      | text                     |           | not null | 
+ response_type | text                     |           | not null | 
+ created_at    | timestamp with time zone |           | not null | now()
+Indexes:
+    "call_responses_pkey" PRIMARY KEY, btree (request_id, sequence)
+Foreign-key constraints:
+    "call_responses_request_id_fkey" FOREIGN KEY (request_id) REFERENCES call_runs(request_id)
+
+
+=== DEMO QUERIES ===
+ service_date | technician_id | technician  |    slot     | visit_id | customer |    appliance    |     status      
+--------------+---------------+-------------+-------------+----------+----------+-----------------+-----------------
+ 2026-12-30   | T01           | Asha Patil  | 09:00-11:00 | V01      | Anaya    | Washing machine | confirmed
+ 2026-12-30   | T01           | Asha Patil  | 11:00-13:00 | V04      | Arjun    | AC              | pending
+ 2026-12-30   | T01           | Asha Patil  | 14:00-16:00 | V07      | Riya     | Washing machine | pending
+ 2026-12-30   | T01           | Asha Patil  | 16:00-18:00 | V10      | Dev      | Mixer           | human_review
+ 2026-12-30   | T02           | Ravi Jadhav | 09:00-11:00 | WL-W01   | Nisha    | AC              | waitlist_booked
+ 2026-12-30   | T02           | Ravi Jadhav | 11:00-13:00 | V05      | Diya     | Mixer           | pending
+ 2026-12-30   | T02           | Ravi Jadhav | 14:00-16:00 | V08      | Aarav    | AC              | human_review
+ 2026-12-30   | T03           | Neha Shah   | 09:00-11:00 | WL-W03   | Tara     | Mixer           | waitlist_booked
+ 2026-12-30   | T03           | Neha Shah   | 11:00-13:00 | V06      | Ishaan   | Refrigerator    | pending
+ 2026-12-30   | T03           | Neha Shah   | 14:00-16:00 | V09      | Sana     | Microwave       | human_review
+ 2026-12-30   | T03           | Neha Shah   | 16:00-18:00 | V03      | Meera    | Microwave       | confirmed
+(11 rows)
+
+ technician_id | technician  |    slot     
+---------------+-------------+-------------
+ T02           | Ravi Jadhav | 16:00-18:00
+(1 row)
+
+                 request_id                 | sequence | response_type |                            response                             |          created_at           
+--------------------------------------------+----------+---------------+-----------------------------------------------------------------+-------------------------------
+ batch-3aa199f4-0767-488d-b2a6-951c9b3ab08d |        1 | dtmf          | 1                                                               | 2026-12-29 03:44:27.992262+00
+ batch-3aa199f4-0767-488d-b2a6-951c9b3ab08d |        2 | free_text     | Problem: not spinning; Landmark: City Mall; keep my booked slot | 2026-12-29 03:44:27.992262+00
+ batch-239bbd7f-f75d-44f7-a827-19fe0eb1148a |        1 | dtmf          | 2                                                               | 2026-12-29 03:44:28.074374+00
+ batch-04c3ab01-5ba2-4ae3-a69a-711b8128efcb |        1 | dtmf          | 3                                                               | 2026-12-29 03:44:28.114572+00
+ batch-04c3ab01-5ba2-4ae3-a69a-711b8128efcb |        2 | free_text     | समस्या: चालू नहीं; लैंडमार्क: शिवाजी चौक; 16:00-18:00                 | 2026-12-29 03:44:28.114572+00
+ batch-084e7520-ec14-4498-9203-f2b21edf7d2d |        1 | invalid_key   | 7                                                               | 2026-12-29 03:44:28.155237+00
+ batch-09867ea9-e5a0-49ed-baed-09557365d7d3 |        1 | no_answer     | <NO_ANSWER>                                                     | 2026-12-29 03:44:28.204383+00
+ batch-e83cafe8-c7ca-4f40-9b14-0ead14384a31 |        1 | dtmf          | 1                                                               | 2026-12-29 03:44:28.24843+00
+ batch-e83cafe8-c7ca-4f40-9b14-0ead14384a31 |        2 | free_text     | Actually, I will not be home                                    | 2026-12-29 03:44:28.24843+00
+ batch-b76c2b97-31b6-4c06-8039-07bba3e04ec5 |        1 | dtmf          | 3                                                               | 2026-12-29 03:44:28.292427+00
+ batch-b76c2b97-31b6-4c06-8039-07bba3e04ec5 |        2 | free_text     | Come sometime after lunch, maybe                                | 2026-12-29 03:44:28.292427+00
+ batch-b05b25e3-c4ae-4237-b7d7-bbb5c8afc9c6 |        1 | dtmf          | 1                                                               | 2026-12-29 03:44:28.334805+00
+ batch-b05b25e3-c4ae-4237-b7d7-bbb5c8afc9c6 |        2 | free_text     | There is a burning smell                                        | 2026-12-29 03:44:28.334805+00
+ batch-8f18707d-0309-493a-afee-53786a968a91 |        1 | dtmf          | 1                                                               | 2026-12-29 03:44:28.379234+00
+ batch-8f18707d-0309-493a-afee-53786a968a91 |        2 | free_text     | How much will the repair cost?                                  | 2026-12-29 03:44:28.379234+00
+ batch-92fc31ec-22f9-4eca-aed3-7fa650f48639 |        1 | dtmf          | 1                                                               | 2026-12-29 03:44:28.423998+00
+ batch-92fc31ec-22f9-4eca-aed3-7fa650f48639 |        2 | free_text     | Do not call me again                                            | 2026-12-29 03:44:28.423998+00
+(17 rows)
+
+ id  | customer |    appliance    | preferred_slot | priority | status  | auto_accept 
+-----+----------+-----------------+----------------+----------+---------+-------------
+ W01 | Nisha    | AC              |                |        1 | booked  | t
+ W02 | Om       | Refrigerator    | 11:00-13:00    |        2 | waiting | t
+ W03 | Tara     | Mixer           |                |        3 | booked  | t
+ W04 | Vikram   | Washing machine | 16:00-18:00    |        4 | waiting | t
+(4 rows)
+
+ request_id | attempts | last_error | delivered_at 
+------------+----------+------------+--------------
+(0 rows)
+
+

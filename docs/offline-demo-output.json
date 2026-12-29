@@ -1,0 +1,2199 @@
+{
+  "mode": "rules + memory; actual LangGraph execution",
+  "confirmation": {
+    "status": "confirmed",
+    "reason": "Complete details collected; original service window confirmed.",
+    "alternatives": [],
+    "waitlist_filled": null,
+    "handoff": false,
+    "details": {
+      "intent": "confirm",
+      "appliance_problem": "not spinning",
+      "landmark": "City Mall",
+      "preferred_slot": null,
+      "vague_time": false,
+      "language": "en",
+      "question": null,
+      "urgent": false,
+      "opt_out": false,
+      "clarification_needed": []
+    },
+    "request_id": "demo-confirm",
+    "visit_id": "V01",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. Let's confirm your details."
+      },
+      {
+        "role": "agent",
+        "text": "Please provide the appliance problem, address landmark and preferred time slot (or say keep my booked slot)."
+      },
+      {
+        "role": "customer",
+        "text": "Problem: not spinning; Landmark: City Mall; keep my booked slot"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. Your visit is confirmed."
+      }
+    ],
+    "responses": [
+      {
+        "sequence": 1,
+        "response": "1",
+        "response_type": "dtmf"
+      },
+      {
+        "sequence": 2,
+        "response": "Problem: not spinning; Landmark: City Mall; keep my booked slot",
+        "response_type": "free_text"
+      }
+    ],
+    "logs": [
+      {
+        "node": "calling_agent",
+        "reason": "Received valid DTMF key 1; action=confirm."
+      },
+      {
+        "node": "detail_agent",
+        "reason": "Extracted and validated reply(s); intent=confirm; modes=rules."
+      },
+      {
+        "node": "decision_agent",
+        "reason": "Complete details collected; original service window confirmed."
+      }
+    ],
+    "rag": [],
+    "extraction_modes": [
+      "rules"
+    ],
+    "schedule": [
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "09:00-11:00",
+        "visit_id": "V01",
+        "customer": "Anaya",
+        "appliance": "Washing machine",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "11:00-13:00",
+        "visit_id": "V04",
+        "customer": "Arjun",
+        "appliance": "AC",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "14:00-16:00",
+        "visit_id": "V07",
+        "customer": "Riya",
+        "appliance": "Washing machine",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "16:00-18:00",
+        "visit_id": "V10",
+        "customer": "Dev",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "09:00-11:00",
+        "visit_id": "V02",
+        "customer": "Kabir",
+        "appliance": "Refrigerator",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "11:00-13:00",
+        "visit_id": "V05",
+        "customer": "Diya",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "14:00-16:00",
+        "visit_id": "V08",
+        "customer": "Aarav",
+        "appliance": "AC",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "09:00-11:00",
+        "visit_id": "V03",
+        "customer": "Meera",
+        "appliance": "Microwave",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "11:00-13:00",
+        "visit_id": "V06",
+        "customer": "Ishaan",
+        "appliance": "Refrigerator",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "14:00-16:00",
+        "visit_id": "V09",
+        "customer": "Sana",
+        "appliance": "Microwave",
+        "status": "booked"
+      }
+    ]
+  },
+  "hindi": {
+    "status": "rescheduled",
+    "reason": "Confirmed exact replacement; previous slot released and waitlist checked.",
+    "alternatives": [],
+    "waitlist_filled": "WL-W01",
+    "handoff": false,
+    "details": {
+      "intent": "reschedule",
+      "appliance_problem": "चालू नहीं",
+      "landmark": "शिवाजी चौक",
+      "preferred_slot": "16:00-18:00",
+      "vague_time": false,
+      "language": "hi",
+      "question": null,
+      "urgent": false,
+      "opt_out": false,
+      "clarification_needed": []
+    },
+    "request_id": "demo-hindi",
+    "visit_id": "V02",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "3"
+      },
+      {
+        "role": "agent",
+        "text": "Of course. Let's find another available window."
+      },
+      {
+        "role": "agent",
+        "text": "Please provide the appliance problem, address landmark and preferred time slot (or say keep my booked slot)."
+      },
+      {
+        "role": "customer",
+        "text": "समस्या: चालू नहीं; लैंडमार्क: शिवाजी चौक; 16:00-18:00"
+      },
+      {
+        "role": "agent",
+        "text": "Your visit is rescheduled to 16:00-18:00."
+      }
+    ],
+    "responses": [
+      {
+        "sequence": 1,
+        "response": "3",
+        "response_type": "dtmf"
+      },
+      {
+        "sequence": 2,
+        "response": "समस्या: चालू नहीं; लैंडमार्क: शिवाजी चौक; 16:00-18:00",
+        "response_type": "free_text"
+      }
+    ],
+    "logs": [
+      {
+        "node": "calling_agent",
+        "reason": "Received valid DTMF key 3; action=reschedule."
+      },
+      {
+        "node": "detail_agent",
+        "reason": "Extracted and validated reply(s); intent=reschedule; modes=rules."
+      },
+      {
+        "node": "decision_agent",
+        "reason": "Confirmed exact replacement; previous slot released and waitlist checked."
+      }
+    ],
+    "rag": [],
+    "extraction_modes": [
+      "rules"
+    ],
+    "schedule": [
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "09:00-11:00",
+        "visit_id": "V01",
+        "customer": "Anaya",
+        "appliance": "Washing machine",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "11:00-13:00",
+        "visit_id": "V04",
+        "customer": "Arjun",
+        "appliance": "AC",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "14:00-16:00",
+        "visit_id": "V07",
+        "customer": "Riya",
+        "appliance": "Washing machine",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "16:00-18:00",
+        "visit_id": "V10",
+        "customer": "Dev",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W01",
+        "customer": "Nisha",
+        "appliance": "AC",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "11:00-13:00",
+        "visit_id": "V05",
+        "customer": "Diya",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "14:00-16:00",
+        "visit_id": "V08",
+        "customer": "Aarav",
+        "appliance": "AC",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "16:00-18:00",
+        "visit_id": "V02",
+        "customer": "Kabir",
+        "appliance": "Refrigerator",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "09:00-11:00",
+        "visit_id": "V03",
+        "customer": "Meera",
+        "appliance": "Microwave",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "11:00-13:00",
+        "visit_id": "V06",
+        "customer": "Ishaan",
+        "appliance": "Refrigerator",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "14:00-16:00",
+        "visit_id": "V09",
+        "customer": "Sana",
+        "appliance": "Microwave",
+        "status": "booked"
+      }
+    ]
+  },
+  "cancel": {
+    "status": "cancelled",
+    "reason": "Customer cancelled; freed slot assigned to first eligible pre-consenting waitlist customer.",
+    "alternatives": [],
+    "waitlist_filled": "WL-W03",
+    "handoff": false,
+    "details": {
+      "intent": "unknown",
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "vague_time": false,
+      "language": "en",
+      "question": null,
+      "urgent": false,
+      "opt_out": false,
+      "clarification_needed": []
+    },
+    "request_id": "demo-cancel",
+    "visit_id": "V03",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "2"
+      },
+      {
+        "role": "agent",
+        "text": "I have recorded your cancellation request."
+      },
+      {
+        "role": "agent",
+        "text": "Your visit is cancelled."
+      }
+    ],
+    "responses": [
+      {
+        "sequence": 1,
+        "response": "2",
+        "response_type": "dtmf"
+      }
+    ],
+    "logs": [
+      {
+        "node": "calling_agent",
+        "reason": "Received valid DTMF key 2; action=cancel."
+      },
+      {
+        "node": "decision_agent",
+        "reason": "Customer cancelled; freed slot assigned to first eligible pre-consenting waitlist customer."
+      }
+    ],
+    "rag": [],
+    "extraction_modes": [],
+    "schedule": [
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "09:00-11:00",
+        "visit_id": "V01",
+        "customer": "Anaya",
+        "appliance": "Washing machine",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "11:00-13:00",
+        "visit_id": "V04",
+        "customer": "Arjun",
+        "appliance": "AC",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "14:00-16:00",
+        "visit_id": "V07",
+        "customer": "Riya",
+        "appliance": "Washing machine",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "16:00-18:00",
+        "visit_id": "V10",
+        "customer": "Dev",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W01",
+        "customer": "Nisha",
+        "appliance": "AC",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "11:00-13:00",
+        "visit_id": "V05",
+        "customer": "Diya",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "14:00-16:00",
+        "visit_id": "V08",
+        "customer": "Aarav",
+        "appliance": "AC",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "16:00-18:00",
+        "visit_id": "V02",
+        "customer": "Kabir",
+        "appliance": "Refrigerator",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W03",
+        "customer": "Tara",
+        "appliance": "Mixer",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "11:00-13:00",
+        "visit_id": "V06",
+        "customer": "Ishaan",
+        "appliance": "Refrigerator",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "14:00-16:00",
+        "visit_id": "V09",
+        "customer": "Sana",
+        "appliance": "Microwave",
+        "status": "booked"
+      }
+    ]
+  },
+  "urgent": {
+    "status": "urgent_handoff",
+    "reason": "Potential appliance hazard; coordinator must intervene.",
+    "alternatives": [],
+    "waitlist_filled": null,
+    "handoff": true,
+    "details": {
+      "intent": "urgent",
+      "appliance_problem": "There is a burning smell from the appliance",
+      "landmark": null,
+      "preferred_slot": null,
+      "vague_time": false,
+      "language": "en",
+      "question": null,
+      "urgent": true,
+      "opt_out": false,
+      "clarification_needed": [
+        "landmark"
+      ]
+    },
+    "request_id": "demo-urgent",
+    "visit_id": "V04",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. Let's confirm your details."
+      },
+      {
+        "role": "agent",
+        "text": "Please provide the appliance problem, address landmark and preferred time slot (or say keep my booked slot)."
+      },
+      {
+        "role": "customer",
+        "text": "There is a burning smell from the appliance"
+      },
+      {
+        "role": "agent",
+        "text": "This could be unsafe. Stop using the appliance. If safe, disconnect power; if there is smoke or fire, leave the area and contact emergency services. A human coordinator will follow up."
+      }
+    ],
+    "responses": [
+      {
+        "sequence": 1,
+        "response": "1",
+        "response_type": "dtmf"
+      },
+      {
+        "sequence": 2,
+        "response": "There is a burning smell from the appliance",
+        "response_type": "free_text"
+      }
+    ],
+    "logs": [
+      {
+        "node": "calling_agent",
+        "reason": "Received valid DTMF key 1; action=confirm."
+      },
+      {
+        "node": "detail_agent",
+        "reason": "Extracted and validated reply(s); intent=urgent; modes=rules."
+      },
+      {
+        "node": "decision_agent",
+        "reason": "Potential appliance hazard; coordinator must intervene."
+      },
+      {
+        "node": "human_handoff",
+        "reason": "Queue for a human coordinator; original reservation retained unless explicitly cancelled."
+      }
+    ],
+    "rag": [],
+    "extraction_modes": [
+      "rules"
+    ],
+    "schedule": [
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "09:00-11:00",
+        "visit_id": "V01",
+        "customer": "Anaya",
+        "appliance": "Washing machine",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "11:00-13:00",
+        "visit_id": "V04",
+        "customer": "Arjun",
+        "appliance": "AC",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "14:00-16:00",
+        "visit_id": "V07",
+        "customer": "Riya",
+        "appliance": "Washing machine",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "16:00-18:00",
+        "visit_id": "V10",
+        "customer": "Dev",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W01",
+        "customer": "Nisha",
+        "appliance": "AC",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "11:00-13:00",
+        "visit_id": "V05",
+        "customer": "Diya",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "14:00-16:00",
+        "visit_id": "V08",
+        "customer": "Aarav",
+        "appliance": "AC",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "16:00-18:00",
+        "visit_id": "V02",
+        "customer": "Kabir",
+        "appliance": "Refrigerator",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W03",
+        "customer": "Tara",
+        "appliance": "Mixer",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "11:00-13:00",
+        "visit_id": "V06",
+        "customer": "Ishaan",
+        "appliance": "Refrigerator",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "14:00-16:00",
+        "visit_id": "V09",
+        "customer": "Sana",
+        "appliance": "Microwave",
+        "status": "booked"
+      }
+    ]
+  },
+  "unknown_price": {
+    "status": "human_handoff",
+    "reason": "FAQ has no verified answer; coordinator must follow up.",
+    "alternatives": [],
+    "waitlist_filled": null,
+    "handoff": true,
+    "details": {
+      "intent": "question",
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "vague_time": false,
+      "language": "en",
+      "question": "How much will the repair cost?",
+      "urgent": false,
+      "opt_out": false,
+      "clarification_needed": []
+    },
+    "request_id": "demo-price",
+    "visit_id": "V05",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. Let's confirm your details."
+      },
+      {
+        "role": "agent",
+        "text": "Please provide the appliance problem, address landmark and preferred time slot (or say keep my booked slot)."
+      },
+      {
+        "role": "customer",
+        "text": "How much will the repair cost?"
+      },
+      {
+        "role": "agent",
+        "text": "I don't have a verified answer in our FAQ/price list. A human coordinator will follow up."
+      },
+      {
+        "role": "agent",
+        "text": "A human coordinator will review your request."
+      }
+    ],
+    "responses": [
+      {
+        "sequence": 1,
+        "response": "1",
+        "response_type": "dtmf"
+      },
+      {
+        "sequence": 2,
+        "response": "How much will the repair cost?",
+        "response_type": "free_text"
+      }
+    ],
+    "logs": [
+      {
+        "node": "calling_agent",
+        "reason": "Received valid DTMF key 1; action=confirm."
+      },
+      {
+        "node": "detail_agent",
+        "reason": "Extracted and validated reply(s); intent=question; modes=rules."
+      },
+      {
+        "node": "decision_agent",
+        "reason": "FAQ has no verified answer; coordinator must follow up."
+      },
+      {
+        "node": "human_handoff",
+        "reason": "Queue for a human coordinator; original reservation retained unless explicitly cancelled."
+      }
+    ],
+    "rag": [
+      {
+        "answer": "I don't have a verified answer in our FAQ/price list. A human coordinator will follow up.",
+        "source_ids": [],
+        "handoff": true,
+        "generation_mode": "no_evidence"
+      }
+    ],
+    "extraction_modes": [
+      "rules"
+    ],
+    "schedule": [
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "09:00-11:00",
+        "visit_id": "V01",
+        "customer": "Anaya",
+        "appliance": "Washing machine",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "11:00-13:00",
+        "visit_id": "V04",
+        "customer": "Arjun",
+        "appliance": "AC",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "14:00-16:00",
+        "visit_id": "V07",
+        "customer": "Riya",
+        "appliance": "Washing machine",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "16:00-18:00",
+        "visit_id": "V10",
+        "customer": "Dev",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W01",
+        "customer": "Nisha",
+        "appliance": "AC",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "11:00-13:00",
+        "visit_id": "V05",
+        "customer": "Diya",
+        "appliance": "Mixer",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "14:00-16:00",
+        "visit_id": "V08",
+        "customer": "Aarav",
+        "appliance": "AC",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "16:00-18:00",
+        "visit_id": "V02",
+        "customer": "Kabir",
+        "appliance": "Refrigerator",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W03",
+        "customer": "Tara",
+        "appliance": "Mixer",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "11:00-13:00",
+        "visit_id": "V06",
+        "customer": "Ishaan",
+        "appliance": "Refrigerator",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "14:00-16:00",
+        "visit_id": "V09",
+        "customer": "Sana",
+        "appliance": "Microwave",
+        "status": "booked"
+      }
+    ]
+  },
+  "known_faq": {
+    "status": "awaiting_choice",
+    "reason": "FAQ question answered; awaiting a confirmation, cancellation or reschedule choice.",
+    "alternatives": [],
+    "waitlist_filled": null,
+    "handoff": false,
+    "details": {
+      "intent": "question",
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "vague_time": false,
+      "language": "en",
+      "question": "What is the inspection fee?",
+      "urgent": false,
+      "opt_out": false,
+      "clarification_needed": []
+    },
+    "request_id": "demo-known",
+    "visit_id": "V07",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "What is the inspection fee?"
+      },
+      {
+        "role": "agent",
+        "text": "The mock inspection fee is INR 299. It covers diagnosis only, not parts or repair labour."
+      },
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      }
+    ],
+    "responses": [
+      {
+        "sequence": 1,
+        "response": "What is the inspection fee?",
+        "response_type": "free_text"
+      }
+    ],
+    "logs": [
+      {
+        "node": "calling_agent",
+        "reason": "Routing free-text menu response to detail extraction."
+      },
+      {
+        "node": "detail_agent",
+        "reason": "Extracted and validated reply(s); intent=question; modes=rules."
+      },
+      {
+        "node": "decision_agent",
+        "reason": "FAQ question answered; awaiting a confirmation, cancellation or reschedule choice."
+      }
+    ],
+    "rag": [
+      {
+        "answer": "The mock inspection fee is INR 299. It covers diagnosis only, not parts or repair labour.",
+        "source_ids": [
+          "FAQ-01"
+        ],
+        "handoff": false,
+        "generation_mode": "verbatim_evidence"
+      }
+    ],
+    "extraction_modes": [
+      "rules"
+    ],
+    "schedule": [
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "09:00-11:00",
+        "visit_id": "V01",
+        "customer": "Anaya",
+        "appliance": "Washing machine",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "11:00-13:00",
+        "visit_id": "V04",
+        "customer": "Arjun",
+        "appliance": "AC",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "14:00-16:00",
+        "visit_id": "V07",
+        "customer": "Riya",
+        "appliance": "Washing machine",
+        "status": "pending"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "16:00-18:00",
+        "visit_id": "V10",
+        "customer": "Dev",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W01",
+        "customer": "Nisha",
+        "appliance": "AC",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "11:00-13:00",
+        "visit_id": "V05",
+        "customer": "Diya",
+        "appliance": "Mixer",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "14:00-16:00",
+        "visit_id": "V08",
+        "customer": "Aarav",
+        "appliance": "AC",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "16:00-18:00",
+        "visit_id": "V02",
+        "customer": "Kabir",
+        "appliance": "Refrigerator",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W03",
+        "customer": "Tara",
+        "appliance": "Mixer",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "11:00-13:00",
+        "visit_id": "V06",
+        "customer": "Ishaan",
+        "appliance": "Refrigerator",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "14:00-16:00",
+        "visit_id": "V09",
+        "customer": "Sana",
+        "appliance": "Microwave",
+        "status": "booked"
+      }
+    ]
+  },
+  "opt_out": {
+    "status": "opt_out",
+    "reason": "Customer revoked consent; future automated calls blocked; booking retained for manual follow-up.",
+    "alternatives": [],
+    "waitlist_filled": null,
+    "handoff": true,
+    "details": {
+      "intent": "opt_out",
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "vague_time": false,
+      "language": "en",
+      "question": null,
+      "urgent": false,
+      "opt_out": true,
+      "clarification_needed": [
+        "appliance_problem",
+        "landmark"
+      ]
+    },
+    "request_id": "demo-optout",
+    "visit_id": "V06",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. Let's confirm your details."
+      },
+      {
+        "role": "agent",
+        "text": "Please provide the appliance problem, address landmark and preferred time slot (or say keep my booked slot)."
+      },
+      {
+        "role": "customer",
+        "text": "Do not call me again"
+      },
+      {
+        "role": "agent",
+        "text": "Understood. You will not receive further automated calls."
+      }
+    ],
+    "responses": [
+      {
+        "sequence": 1,
+        "response": "1",
+        "response_type": "dtmf"
+      },
+      {
+        "sequence": 2,
+        "response": "Do not call me again",
+        "response_type": "free_text"
+      }
+    ],
+    "logs": [
+      {
+        "node": "calling_agent",
+        "reason": "Received valid DTMF key 1; action=confirm."
+      },
+      {
+        "node": "detail_agent",
+        "reason": "Extracted and validated reply(s); intent=opt_out; modes=rules."
+      },
+      {
+        "node": "decision_agent",
+        "reason": "Customer revoked consent; future automated calls blocked; booking retained for manual follow-up."
+      },
+      {
+        "node": "human_handoff",
+        "reason": "Queue for a human coordinator; original reservation retained unless explicitly cancelled."
+      }
+    ],
+    "rag": [],
+    "extraction_modes": [
+      "rules"
+    ],
+    "schedule": [
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "09:00-11:00",
+        "visit_id": "V01",
+        "customer": "Anaya",
+        "appliance": "Washing machine",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "11:00-13:00",
+        "visit_id": "V04",
+        "customer": "Arjun",
+        "appliance": "AC",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "14:00-16:00",
+        "visit_id": "V07",
+        "customer": "Riya",
+        "appliance": "Washing machine",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "16:00-18:00",
+        "visit_id": "V10",
+        "customer": "Dev",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W01",
+        "customer": "Nisha",
+        "appliance": "AC",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "11:00-13:00",
+        "visit_id": "V05",
+        "customer": "Diya",
+        "appliance": "Mixer",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "14:00-16:00",
+        "visit_id": "V08",
+        "customer": "Aarav",
+        "appliance": "AC",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "16:00-18:00",
+        "visit_id": "V02",
+        "customer": "Kabir",
+        "appliance": "Refrigerator",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W03",
+        "customer": "Tara",
+        "appliance": "Mixer",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "11:00-13:00",
+        "visit_id": "V06",
+        "customer": "Ishaan",
+        "appliance": "Refrigerator",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "14:00-16:00",
+        "visit_id": "V09",
+        "customer": "Sana",
+        "appliance": "Microwave",
+        "status": "booked"
+      }
+    ]
+  },
+  "blocked": {
+    "status": "blocked",
+    "reason": "Customer has opted out; no call initiated.",
+    "alternatives": [],
+    "waitlist_filled": null,
+    "handoff": false,
+    "details": {
+      "intent": "unknown",
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "vague_time": false,
+      "language": "en",
+      "question": null,
+      "urgent": false,
+      "opt_out": false,
+      "clarification_needed": []
+    },
+    "request_id": "demo-blocked",
+    "visit_id": "V06",
+    "transcript": [],
+    "responses": [],
+    "logs": [
+      {
+        "node": "calling_agent",
+        "reason": "No outbound contact: blocked."
+      },
+      {
+        "node": "decision_agent",
+        "reason": "Customer has opted out; no call initiated."
+      }
+    ],
+    "rag": [],
+    "extraction_modes": [],
+    "schedule": [
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "09:00-11:00",
+        "visit_id": "V01",
+        "customer": "Anaya",
+        "appliance": "Washing machine",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "11:00-13:00",
+        "visit_id": "V04",
+        "customer": "Arjun",
+        "appliance": "AC",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "14:00-16:00",
+        "visit_id": "V07",
+        "customer": "Riya",
+        "appliance": "Washing machine",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T01",
+        "technician": "Asha Patil",
+        "slot": "16:00-18:00",
+        "visit_id": "V10",
+        "customer": "Dev",
+        "appliance": "Mixer",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W01",
+        "customer": "Nisha",
+        "appliance": "AC",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "11:00-13:00",
+        "visit_id": "V05",
+        "customer": "Diya",
+        "appliance": "Mixer",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "14:00-16:00",
+        "visit_id": "V08",
+        "customer": "Aarav",
+        "appliance": "AC",
+        "status": "booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T02",
+        "technician": "Ravi Jadhav",
+        "slot": "16:00-18:00",
+        "visit_id": "V02",
+        "customer": "Kabir",
+        "appliance": "Refrigerator",
+        "status": "confirmed"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "09:00-11:00",
+        "visit_id": "WL-W03",
+        "customer": "Tara",
+        "appliance": "Mixer",
+        "status": "waitlist_booked"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "11:00-13:00",
+        "visit_id": "V06",
+        "customer": "Ishaan",
+        "appliance": "Refrigerator",
+        "status": "human_review"
+      },
+      {
+        "service_date": "2026-12-30",
+        "technician_id": "T03",
+        "technician": "Neha Shah",
+        "slot": "14:00-16:00",
+        "visit_id": "V09",
+        "customer": "Sana",
+        "appliance": "Microwave",
+        "status": "booked"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "1 · Wrong key",
+      "expected": "invalid_retry",
+      "actual": "invalid_retry",
+      "pass": true
+    },
+    {
+      "case": "2 · No answer",
+      "expected": "retry",
+      "actual": "retry",
+      "pass": true
+    },
+    {
+      "case": "3 · Confirmation withdrawn",
+      "expected": "clarification",
+      "actual": "clarification",
+      "pass": true
+    },
+    {
+      "case": "4 · Vague timing",
+      "expected": "clarification",
+      "actual": "clarification",
+      "pass": true
+    },
+    {
+      "case": "5 · Full slot",
+      "expected": "slot_full",
+      "actual": "slot_full",
+      "pass": true
+    },
+    {
+      "case": "6 · Burning smell",
+      "expected": "urgent_handoff",
+      "actual": "urgent_handoff",
+      "pass": true
+    },
+    {
+      "case": "7 · Unknown repair cost",
+      "expected": "human_handoff",
+      "actual": "human_handoff",
+      "pass": true
+    },
+    {
+      "case": "8 · Do not call",
+      "expected": "opt_out",
+      "actual": "opt_out",
+      "pass": true
+    }
+  ],
+  "schedule": [
+    {
+      "service_date": "2026-12-30",
+      "technician_id": "T01",
+      "technician": "Asha Patil",
+      "slot": "09:00-11:00",
+      "visit_id": "V01",
+      "customer": "Anaya",
+      "appliance": "Washing machine",
+      "status": "confirmed"
+    },
+    {
+      "service_date": "2026-12-30",
+      "technician_id": "T01",
+      "technician": "Asha Patil",
+      "slot": "11:00-13:00",
+      "visit_id": "V04",
+      "customer": "Arjun",
+      "appliance": "AC",
+      "status": "human_review"
+    },
+    {
+      "service_date": "2026-12-30",
+      "technician_id": "T01",
+      "technician": "Asha Patil",
+      "slot": "14:00-16:00",
+      "visit_id": "V07",
+      "customer": "Riya",
+      "appliance": "Washing machine",
+      "status": "pending"
+    },
+    {
+      "service_date": "2026-12-30",
+      "technician_id": "T01",
+      "technician": "Asha Patil",
+      "slot": "16:00-18:00",
+      "visit_id": "V10",
+      "customer": "Dev",
+      "appliance": "Mixer",
+      "status": "booked"
+    },
+    {
+      "service_date": "2026-12-30",
+      "technician_id": "T02",
+      "technician": "Ravi Jadhav",
+      "slot": "09:00-11:00",
+      "visit_id": "WL-W01",
+      "customer": "Nisha",
+      "appliance": "AC",
+      "status": "waitlist_booked"
+    },
+    {
+      "service_date": "2026-12-30",
+      "technician_id": "T02",
+      "technician": "Ravi Jadhav",
+      "slot": "11:00-13:00",
+      "visit_id": "V05",
+      "customer": "Diya",
+      "appliance": "Mixer",
+      "status": "human_review"
+    },
+    {
+      "service_date": "2026-12-30",
+      "technician_id": "T02",
+      "technician": "Ravi Jadhav",
+      "slot": "14:00-16:00",
+      "visit_id": "V08",
+      "customer": "Aarav",
+      "appliance": "AC",
+      "status": "booked"
+    },
+    {
+      "service_date": "2026-12-30",
+      "technician_id": "T02",
+      "technician": "Ravi Jadhav",
+      "slot": "16:00-18:00",
+      "visit_id": "V02",
+      "customer": "Kabir",
+      "appliance": "Refrigerator",
+      "status": "confirmed"
+    },
+    {
+      "service_date": "2026-12-30",
+      "technician_id": "T03",
+      "technician": "Neha Shah",
+      "slot": "09:00-11:00",
+      "visit_id": "WL-W03",
+      "customer": "Tara",
+      "appliance": "Mixer",
+      "status": "waitlist_booked"
+    },
+    {
+      "service_date": "2026-12-30",
+      "technician_id": "T03",
+      "technician": "Neha Shah",
+      "slot": "11:00-13:00",
+      "visit_id": "V06",
+      "customer": "Ishaan",
+      "appliance": "Refrigerator",
+      "status": "human_review"
+    },
+    {
+      "service_date": "2026-12-30",
+      "technician_id": "T03",
+      "technician": "Neha Shah",
+      "slot": "14:00-16:00",
+      "visit_id": "V09",
+      "customer": "Sana",
+      "appliance": "Microwave",
+      "status": "booked"
+    }
+  ],
+  "audits": [
+    {
+      "_id": "demo-confirm",
+      "visit_id": "V01",
+      "created_at": "2026-12-29T08:16:12.061620+05:30",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "text": "1"
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Let's confirm your details."
+        },
+        {
+          "role": "agent",
+          "text": "Please provide the appliance problem, address landmark and preferred time slot (or say keep my booked slot)."
+        },
+        {
+          "role": "customer",
+          "text": "Problem: not spinning; Landmark: City Mall; keep my booked slot"
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Your visit is confirmed."
+        }
+      ],
+      "responses": [
+        {
+          "sequence": 1,
+          "response": "1",
+          "response_type": "dtmf"
+        },
+        {
+          "sequence": 2,
+          "response": "Problem: not spinning; Landmark: City Mall; keep my booked slot",
+          "response_type": "free_text"
+        }
+      ],
+      "extracted_json": {
+        "intent": "confirm",
+        "appliance_problem": "not spinning",
+        "landmark": "City Mall",
+        "preferred_slot": null,
+        "vague_time": false,
+        "language": "en",
+        "question": null,
+        "urgent": false,
+        "opt_out": false,
+        "clarification_needed": []
+      },
+      "decision_logs": [
+        {
+          "node": "calling_agent",
+          "reason": "Received valid DTMF key 1; action=confirm."
+        },
+        {
+          "node": "detail_agent",
+          "reason": "Extracted and validated reply(s); intent=confirm; modes=rules."
+        },
+        {
+          "node": "decision_agent",
+          "reason": "Complete details collected; original service window confirmed."
+        }
+      ],
+      "rag": [],
+      "handoff": false,
+      "decision": {
+        "status": "confirmed",
+        "reason": "Complete details collected; original service window confirmed."
+      }
+    },
+    {
+      "_id": "demo-hindi",
+      "visit_id": "V02",
+      "created_at": "2026-12-29T08:16:12.066028+05:30",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "text": "3"
+        },
+        {
+          "role": "agent",
+          "text": "Of course. Let's find another available window."
+        },
+        {
+          "role": "agent",
+          "text": "Please provide the appliance problem, address landmark and preferred time slot (or say keep my booked slot)."
+        },
+        {
+          "role": "customer",
+          "text": "समस्या: चालू नहीं; लैंडमार्क: शिवाजी चौक; 16:00-18:00"
+        },
+        {
+          "role": "agent",
+          "text": "Your visit is rescheduled to 16:00-18:00."
+        }
+      ],
+      "responses": [
+        {
+          "sequence": 1,
+          "response": "3",
+          "response_type": "dtmf"
+        },
+        {
+          "sequence": 2,
+          "response": "समस्या: चालू नहीं; लैंडमार्क: शिवाजी चौक; 16:00-18:00",
+          "response_type": "free_text"
+        }
+      ],
+      "extracted_json": {
+        "intent": "reschedule",
+        "appliance_problem": "चालू नहीं",
+        "landmark": "शिवाजी चौक",
+        "preferred_slot": "16:00-18:00",
+        "vague_time": false,
+        "language": "hi",
+        "question": null,
+        "urgent": false,
+        "opt_out": false,
+        "clarification_needed": []
+      },
+      "decision_logs": [
+        {
+          "node": "calling_agent",
+          "reason": "Received valid DTMF key 3; action=reschedule."
+        },
+        {
+          "node": "detail_agent",
+          "reason": "Extracted and validated reply(s); intent=reschedule; modes=rules."
+        },
+        {
+          "node": "decision_agent",
+          "reason": "Confirmed exact replacement; previous slot released and waitlist checked."
+        }
+      ],
+      "rag": [],
+      "handoff": false,
+      "decision": {
+        "status": "rescheduled",
+        "reason": "Confirmed exact replacement; previous slot released and waitlist checked."
+      }
+    },
+    {
+      "_id": "demo-cancel",
+      "visit_id": "V03",
+      "created_at": "2026-12-29T08:16:12.069180+05:30",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "text": "2"
+        },
+        {
+          "role": "agent",
+          "text": "I have recorded your cancellation request."
+        },
+        {
+          "role": "agent",
+          "text": "Your visit is cancelled."
+        }
+      ],
+      "responses": [
+        {
+          "sequence": 1,
+          "response": "2",
+          "response_type": "dtmf"
+        }
+      ],
+      "extracted_json": {
+        "intent": "unknown",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "vague_time": false,
+        "language": "en",
+        "question": null,
+        "urgent": false,
+        "opt_out": false,
+        "clarification_needed": []
+      },
+      "decision_logs": [
+        {
+          "node": "calling_agent",
+          "reason": "Received valid DTMF key 2; action=cancel."
+        },
+        {
+          "node": "decision_agent",
+          "reason": "Customer cancelled; freed slot assigned to first eligible pre-consenting waitlist customer."
+        }
+      ],
+      "rag": [],
+      "handoff": false,
+      "decision": {
+        "status": "cancelled",
+        "reason": "Customer cancelled; freed slot assigned to first eligible pre-consenting waitlist customer."
+      }
+    },
+    {
+      "_id": "demo-urgent",
+      "visit_id": "V04",
+      "created_at": "2026-12-29T08:16:12.077950+05:30",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "text": "1"
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Let's confirm your details."
+        },
+        {
+          "role": "agent",
+          "text": "Please provide the appliance problem, address landmark and preferred time slot (or say keep my booked slot)."
+        },
+        {
+          "role": "customer",
+          "text": "There is a burning smell from the appliance"
+        },
+        {
+          "role": "agent",
+          "text": "This could be unsafe. Stop using the appliance. If safe, disconnect power; if there is smoke or fire, leave the area and contact emergency services. A human coordinator will follow up."
+        }
+      ],
+      "responses": [
+        {
+          "sequence": 1,
+          "response": "1",
+          "response_type": "dtmf"
+        },
+        {
+          "sequence": 2,
+          "response": "There is a burning smell from the appliance",
+          "response_type": "free_text"
+        }
+      ],
+      "extracted_json": {
+        "intent": "urgent",
+        "appliance_problem": "There is a burning smell from the appliance",
+        "landmark": null,
+        "preferred_slot": null,
+        "vague_time": false,
+        "language": "en",
+        "question": null,
+        "urgent": true,
+        "opt_out": false,
+        "clarification_needed": [
+          "landmark"
+        ]
+      },
+      "decision_logs": [
+        {
+          "node": "calling_agent",
+          "reason": "Received valid DTMF key 1; action=confirm."
+        },
+        {
+          "node": "detail_agent",
+          "reason": "Extracted and validated reply(s); intent=urgent; modes=rules."
+        },
+        {
+          "node": "decision_agent",
+          "reason": "Potential appliance hazard; coordinator must intervene."
+        },
+        {
+          "node": "human_handoff",
+          "reason": "Queue for a human coordinator; original reservation retained unless explicitly cancelled."
+        }
+      ],
+      "rag": [],
+      "handoff": true,
+      "decision": {
+        "status": "urgent_handoff",
+        "reason": "Potential appliance hazard; coordinator must intervene."
+      }
+    },
+    {
+      "_id": "demo-price",
+      "visit_id": "V05",
+      "created_at": "2026-12-29T08:16:12.084946+05:30",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "text": "1"
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Let's confirm your details."
+        },
+        {
+          "role": "agent",
+          "text": "Please provide the appliance problem, address landmark and preferred time slot (or say keep my booked slot)."
+        },
+        {
+          "role": "customer",
+          "text": "How much will the repair cost?"
+        },
+        {
+          "role": "agent",
+          "text": "I don't have a verified answer in our FAQ/price list. A human coordinator will follow up."
+        },
+        {
+          "role": "agent",
+          "text": "A human coordinator will review your request."
+        }
+      ],
+      "responses": [
+        {
+          "sequence": 1,
+          "response": "1",
+          "response_type": "dtmf"
+        },
+        {
+          "sequence": 2,
+          "response": "How much will the repair cost?",
+          "response_type": "free_text"
+        }
+      ],
+      "extracted_json": {
+        "intent": "question",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "vague_time": false,
+        "language": "en",
+        "question": "How much will the repair cost?",
+        "urgent": false,
+        "opt_out": false,
+        "clarification_needed": []
+      },
+      "decision_logs": [
+        {
+          "node": "calling_agent",
+          "reason": "Received valid DTMF key 1; action=confirm."
+        },
+        {
+          "node": "detail_agent",
+          "reason": "Extracted and validated reply(s); intent=question; modes=rules."
+        },
+        {
+          "node": "decision_agent",
+          "reason": "FAQ has no verified answer; coordinator must follow up."
+        },
+        {
+          "node": "human_handoff",
+          "reason": "Queue for a human coordinator; original reservation retained unless explicitly cancelled."
+        }
+      ],
+      "rag": [
+        {
+          "answer": "I don't have a verified answer in our FAQ/price list. A human coordinator will follow up.",
+          "source_ids": [],
+          "handoff": true,
+          "generation_mode": "no_evidence"
+        }
+      ],
+      "handoff": true,
+      "decision": {
+        "status": "human_handoff",
+        "reason": "FAQ has no verified answer; coordinator must follow up."
+      }
+    },
+    {
+      "_id": "demo-optout",
+      "visit_id": "V06",
+      "created_at": "2026-12-29T08:16:12.088407+05:30",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "text": "1"
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Let's confirm your details."
+        },
+        {
+          "role": "agent",
+          "text": "Please provide the appliance problem, address landmark and preferred time slot (or say keep my booked slot)."
+        },
+        {
+          "role": "customer",
+          "text": "Do not call me again"
+        },
+        {
+          "role": "agent",
+          "text": "Understood. You will not receive further automated calls."
+        }
+      ],
+      "responses": [
+        {
+          "sequence": 1,
+          "response": "1",
+          "response_type": "dtmf"
+        },
+        {
+          "sequence": 2,
+          "response": "Do not call me again",
+          "response_type": "free_text"
+        }
+      ],
+      "extracted_json": {
+        "intent": "opt_out",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "vague_time": false,
+        "language": "en",
+        "question": null,
+        "urgent": false,
+        "opt_out": true,
+        "clarification_needed": [
+          "appliance_problem",
+          "landmark"
+        ]
+      },
+      "decision_logs": [
+        {
+          "node": "calling_agent",
+          "reason": "Received valid DTMF key 1; action=confirm."
+        },
+        {
+          "node": "detail_agent",
+          "reason": "Extracted and validated reply(s); intent=opt_out; modes=rules."
+        },
+        {
+          "node": "decision_agent",
+          "reason": "Customer revoked consent; future automated calls blocked; booking retained for manual follow-up."
+        },
+        {
+          "node": "human_handoff",
+          "reason": "Queue for a human coordinator; original reservation retained unless explicitly cancelled."
+        }
+      ],
+      "rag": [],
+      "handoff": true,
+      "decision": {
+        "status": "opt_out",
+        "reason": "Customer revoked consent; future automated calls blocked; booking retained for manual follow-up."
+      }
+    },
+    {
+      "_id": "demo-blocked",
+      "visit_id": "V06",
+      "created_at": "2026-12-29T08:16:12.186706+05:30",
+      "transcript": [],
+      "responses": [],
+      "extracted_json": {
+        "intent": "unknown",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "vague_time": false,
+        "language": "en",
+        "question": null,
+        "urgent": false,
+        "opt_out": false,
+        "clarification_needed": []
+      },
+      "decision_logs": [
+        {
+          "node": "calling_agent",
+          "reason": "No outbound contact: blocked."
+        },
+        {
+          "node": "decision_agent",
+          "reason": "Customer has opted out; no call initiated."
+        }
+      ],
+      "rag": [],
+      "handoff": false,
+      "decision": {
+        "status": "blocked",
+        "reason": "Customer has opted out; no call initiated."
+      }
+    },
+    {
+      "_id": "demo-known",
+      "visit_id": "V07",
+      "created_at": "2026-12-29T08:16:12.190057+05:30",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "text": "What is the inspection fee?"
+        },
+        {
+          "role": "agent",
+          "text": "The mock inspection fee is INR 299. It covers diagnosis only, not parts or repair labour."
+        },
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        }
+      ],
+      "responses": [
+        {
+          "sequence": 1,
+          "response": "What is the inspection fee?",
+          "response_type": "free_text"
+        }
+      ],
+      "extracted_json": {
+        "intent": "question",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "vague_time": false,
+        "language": "en",
+        "question": "What is the inspection fee?",
+        "urgent": false,
+        "opt_out": false,
+        "clarification_needed": []
+      },
+      "decision_logs": [
+        {
+          "node": "calling_agent",
+          "reason": "Routing free-text menu response to detail extraction."
+        },
+        {
+          "node": "detail_agent",
+          "reason": "Extracted and validated reply(s); intent=question; modes=rules."
+        },
+        {
+          "node": "decision_agent",
+          "reason": "FAQ question answered; awaiting a confirmation, cancellation or reschedule choice."
+        }
+      ],
+      "rag": [
+        {
+          "answer": "The mock inspection fee is INR 299. It covers diagnosis only, not parts or repair labour.",
+          "source_ids": [
+            "FAQ-01"
+          ],
+          "handoff": false,
+          "generation_mode": "verbatim_evidence"
+        }
+      ],
+      "handoff": false,
+      "decision": {
+        "status": "awaiting_choice",
+        "reason": "FAQ question answered; awaiting a confirmation, cancellation or reschedule choice."
+      }
+    }
+  ]
+}

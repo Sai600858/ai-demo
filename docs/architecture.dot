@@ -1,0 +1,29 @@
+digraph RepairFlow {
+ graph [bgcolor="#f8fafc",rankdir=TB,pad=.28,nodesep=.35,ranksep=.55,fontname="DejaVu Sans",label="REPAIRFLOW AI  |  Agent flow",labelloc=t,fontsize=23,fontcolor="#0f172a"];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,color="#94a3b8",fillcolor="#ffffff",fontcolor="#0f172a",margin=".18,.12"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#64748b",fontcolor="#334155",arrowsize=.75];
+ start [label="START\nCall request + mock visit",fillcolor="#e2e8f0"];
+ calling [label="CALLING AGENT\nConsent check · DTMF · invalid/no answer",fillcolor="#dbeafe",color="#2563eb"];
+ detail [label="DETAIL AGENT\nHindi/English → validated JSON",fillcolor="#dbeafe",color="#2563eb"];
+ rag [label="FAQ + mock price list\nLexical retrieval · source IDs",fillcolor="#d1fae5",color="#059669"];
+ decide [label="DECISION AGENT\nDeterministic scheduling + waitlist",fillcolor="#dbeafe",color="#2563eb"];
+ human [label="HUMAN HANDOFF\nUrgent · unknown · unclear · opt-out review",fillcolor="#fef3c7",color="#d97706"];
+ end [label="END\nResult + reason",fillcolor="#e2e8f0"];
+ pg [label="POSTGRESQL\nVisit reservations + call rows\nUnique slot index + audit outbox",shape=cylinder,fillcolor="#e0f2fe",color="#0284c7"];
+ mongo [label="MONGODB\nTranscript · JSON · decision log",shape=cylinder,fillcolor="#d1fae5",color="#059669"];
+ ls [label="LANGSMITH\nOptional authenticated run traces",fillcolor="#ede9fe",color="#7c3aed"];
+ start -> calling;
+ calling -> detail [label="confirm / reschedule / free text"];
+ calling -> decide [label="cancel / invalid / no answer / blocked"];
+ detail -> rag [label="questions",dir=both];
+ detail -> decide [label="structured facts"];
+ decide -> human [label="handoff=true"];
+ decide -> end [label="handoff=false"];
+ human -> end;
+ end -> pg [label="transaction"];
+ pg -> mongo [label="idempotent outbox delivery"];
+ ls -> calling [style=dashed,dir=none,label="trace nodes & LLM"];
+ {rank=same;detail;rag}
+ {rank=same;calling;ls}
+ {rank=same;pg;mongo}
+}

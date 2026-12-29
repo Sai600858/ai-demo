@@ -1,0 +1,223 @@
+﻿=== COUNT ===
+10
+=== ONE SAVED DOCUMENT (V08 urgent) ===
+{
+  _id: 'batch-b05b25e3-c4ae-4237-b7d7-bbb5c8afc9c6',
+  rag: [],
+  handoff: true,
+  decision: {
+    reason: 'Potential appliance hazard; coordinator must intervene.',
+    status: 'urgent_handoff'
+  },
+  visit_id: 'V08',
+  responses: [
+    {
+      response: '1',
+      sequence: 1,
+      response_type: 'dtmf'
+    },
+    {
+      response: 'There is a burning smell',
+      sequence: 2,
+      response_type: 'free_text'
+    }
+  ],
+  created_at: '2026-12-29T09:14:28.343956+05:30',
+  transcript: [
+    {
+      role: 'agent',
+      text: "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      role: 'customer',
+      text: '1'
+    },
+    {
+      role: 'agent',
+      text: "Thank you. Let's confirm your details."
+    },
+    {
+      role: 'agent',
+      text: 'Please provide the appliance problem, address landmark and preferred time slot (or say keep my booked slot).'
+    },
+    {
+      role: 'customer',
+      text: 'There is a burning smell'
+    },
+    {
+      role: 'agent',
+      text: 'This could be unsafe. Stop using the appliance. If safe, disconnect power; if there is smoke or fire, leave the area and contact emergency services. A human coordinator will follow up.'
+    }
+  ],
+  decision_logs: [
+    {
+      node: 'calling_agent',
+      reason: 'Received valid DTMF key 1; action=confirm.'
+    },
+    {
+      node: 'detail_agent',
+      reason: 'Extracted and validated reply(s); intent=urgent; modes=rules.'
+    },
+    {
+      node: 'decision_agent',
+      reason: 'Potential appliance hazard; coordinator must intervene.'
+    },
+    {
+      node: 'human_handoff',
+      reason: 'Queue for a human coordinator; original reservation retained unless explicitly cancelled.'
+    }
+  ],
+  extracted_json: {
+    intent: 'urgent',
+    urgent: true,
+    opt_out: false,
+    landmark: null,
+    language: 'en',
+    question: null,
+    vague_time: false,
+    preferred_slot: null,
+    appliance_problem: 'There is a burning smell',
+    clarification_needed: [
+      'landmark'
+    ]
+  }
+}
+=== HUMAN HANDOFFS ===
+[
+  {
+    _id: 'batch-e83cafe8-c7ca-4f40-9b14-0ead14384a31',
+    decision: {
+      reason: 'Confirmation withdrawn; original slot held pending a precise replacement or cancellation.',
+      status: 'clarification'
+    },
+    visit_id: 'V06',
+    created_at: '2026-12-29T09:14:28.257773+05:30',
+    extracted_json: {
+      intent: 'unavailable',
+      urgent: false,
+      opt_out: false,
+      landmark: null,
+      language: 'en',
+      question: null,
+      vague_time: false,
+      preferred_slot: null,
+      appliance_problem: null,
+      clarification_needed: [
+        'appliance_problem',
+        'landmark',
+        'preferred_slot'
+      ]
+    }
+  },
+  {
+    _id: 'batch-b76c2b97-31b6-4c06-8039-07bba3e04ec5',
+    decision: {
+      reason: 'Vague time; ask for one exact service window before changing schedule.',
+      status: 'clarification'
+    },
+    visit_id: 'V07',
+    created_at: '2026-12-29T09:14:28.301217+05:30',
+    extracted_json: {
+      intent: 'reschedule',
+      urgent: false,
+      opt_out: false,
+      landmark: null,
+      language: 'en',
+      question: null,
+      vague_time: true,
+      preferred_slot: null,
+      appliance_problem: null,
+      clarification_needed: [
+        'appliance_problem',
+        'landmark',
+        'preferred_slot'
+      ]
+    }
+  },
+  {
+    _id: 'batch-b05b25e3-c4ae-4237-b7d7-bbb5c8afc9c6',
+    decision: {
+      reason: 'Potential appliance hazard; coordinator must intervene.',
+      status: 'urgent_handoff'
+    },
+    visit_id: 'V08',
+    created_at: '2026-12-29T09:14:28.343956+05:30',
+    extracted_json: {
+      intent: 'urgent',
+      urgent: true,
+      opt_out: false,
+      landmark: null,
+      language: 'en',
+      question: null,
+      vague_time: false,
+      preferred_slot: null,
+      appliance_problem: 'There is a burning smell',
+      clarification_needed: [
+        'landmark'
+      ]
+    }
+  },
+  {
+    _id: 'batch-8f18707d-0309-493a-afee-53786a968a91',
+    decision: {
+      reason: 'FAQ has no verified answer; coordinator must follow up.',
+      status: 'human_handoff'
+    },
+    visit_id: 'V09',
+    created_at: '2026-12-29T09:14:28.388009+05:30',
+    extracted_json: {
+      intent: 'question',
+      urgent: false,
+      opt_out: false,
+      landmark: null,
+      language: 'en',
+      question: 'How much will the repair cost?',
+      vague_time: false,
+      preferred_slot: null,
+      appliance_problem: null,
+      clarification_needed: []
+    }
+  },
+  {
+    _id: 'batch-92fc31ec-22f9-4eca-aed3-7fa650f48639',
+    decision: {
+      reason: 'Customer revoked consent; future automated calls blocked; booking retained for manual follow-up.',
+      status: 'opt_out'
+    },
+    visit_id: 'V10',
+    created_at: '2026-12-29T09:14:28.433057+05:30',
+    extracted_json: {
+      intent: 'opt_out',
+      urgent: false,
+      opt_out: true,
+      landmark: null,
+      language: 'en',
+      question: null,
+      vague_time: false,
+      preferred_slot: null,
+      appliance_problem: null,
+      clarification_needed: [
+        'appliance_problem',
+        'landmark'
+      ]
+    }
+  }
+]
+=== INDEXES ===
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      handoff: 1
+    },
+    name: 'handoff_lookup'
+  }
+]
+
