@@ -14,7 +14,7 @@
 - [x] Ten bilingual JSONL examples (`data/training.jsonl`) validated against `Details` schema.
 - [x] Requirement-by-requirement PDF compliance audit (`docs/assignment-audit.md`).
 - [x] Technical review prep (`docs/technical-review.md` - 26 Q&As + file-by-file walkthrough).
-- [ ] Add GitHub remote URL and push `main` (`.env` and `.venv/` excluded).
+- [x] Pushed clean `main` branch to GitHub: https://github.com/Sai600858/ai-demo (`.env` and `.venv/` excluded).
 - [ ] Record the 3-minute live demo video using `docs/demo-script.md`.
 
 ## Final Submission Email
@@ -26,7 +26,7 @@ Hi Team Shramii,
 Please find my completed Voice AI Agent assignment, RepairFlow AI, for the AI/ML Internship.
 
 - Full name: Sumit Karkhile
-- GitHub repository: [GitHub repository URL]
+- GitHub repository: https://github.com/Sai600858/ai-demo
 - 3-minute demo video: [Demo video URL]
 - Successful LangSmith trace: https://aws.smith.langchain.com/public/185adaca-94fd-4c31-9705-e421a5c1f641/r
 - Failed LangSmith trace: https://aws.smith.langchain.com/public/7275c28b-8a94-4e64-b01e-7bec8e9c9b9f/r
