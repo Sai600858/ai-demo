@@ -23,9 +23,12 @@
   - **8/8 mandatory scenarios** passed end-to-end through LangGraph using live Gemini (`extraction_modes: ["llm"]` on all 6 free-text scenarios).
   - **Hindi reschedule (`V03`)** passed live with `status: "rescheduled"`, `waitlist_filled: "WL-W01"`, `extraction_modes: ["llm"]`.
 
-## Blocked by Account / Key Permissions (Not Verified Live)
-
-- **LangSmith traces**: Attempted real execution of `python -m scripts.trace_demo` with the locally configured `LANGSMITH_API_KEY` (`lsv2_...`) and `LANGSMITH_TRACING=true`. Both US (`https://api.smith.langchain.com`) and EU (`https://eu.api.smith.langchain.com`) `/info` endpoints returned `200`, while `/workspaces`, `/sessions`, `/runs/multipart`, and `/runs/{id}` all returned **`HTTP 403 Forbidden`**. No trace URLs were fabricated. Issue a fresh LangSmith API key with workspace ingest/read permissions, update `LANGSMITH_API_KEY` in `.env`, and re-run `python -m scripts.trace_demo`.
+- **Real LangSmith traces (AWS US endpoint `https://aws.api.smith.langchain.com`)** — saved in `docs/langsmith-traces.json`:
+  - Root cause of earlier `403`: the account belongs to the **AWS US region**, not default GCP US (`api.smith.langchain.com`). After setting `LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com` in `.env`, `/workspaces` and `/sessions` returned `200 OK` (`Workspace 1`).
+  - **Successful trace** (`run_id=53b83bbc-a800-449b-905a-1da3173a94f7`, `status=success`, 12 nested spans incl. `calling_agent`, `detail_agent`, `ChatPromptTemplate`, `ChatOpenAI`, `PydanticToolsParser`, `decision_agent`):
+    - Share URL: https://aws.smith.langchain.com/public/185adaca-94fd-4c31-9705-e421a5c1f641/r
+  - **Failed trace** (`run_id=3287b809-fc7e-4337-90c4-0dcf9aa0d348`, `status=error`, 11 nested spans; `decision_agent` raises intentional `RuntimeError` before scheduling):
+    - Share URL: https://aws.smith.langchain.com/public/7275c28b-8a94-4e64-b01e-7bec8e9c9b9f/r
 
 ## Full Suite Re-run
 

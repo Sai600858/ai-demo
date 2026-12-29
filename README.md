@@ -175,27 +175,18 @@ Verified locally on Windows (Python 3.13.2) and Docker Desktop (`postgres:16`, `
 - **10/10 batch simulation** persisted end-to-end through PostgreSQL (`final_schedule`: 11 active visits, 1 open slot, 17 `call_responses`, 0 pending outbox rows) and MongoDB (`call_audits`: 10 documents, 5 `handoff: true`).
 - Genuine live outputs saved in `docs/live-sql-output.txt` and `docs/live-mongo-output.txt`.
 
-## 15. LangSmith Trace Instructions
+## 15. LangSmith Traces
 
-Add real credentials to `.env`:
+Verified on AWS US (`LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com`, project `repairflow-ai`):
 
-```env
-LANGSMITH_TRACING=true
-LANGSMITH_API_KEY=<your-real-key>
-LANGSMITH_PROJECT=repairflow-ai
-```
+- **Successful trace** (`calling_agent`, `detail_agent`, `ChatPromptTemplate`, `ChatOpenAI`, `PydanticToolsParser`, `decision_agent`): https://aws.smith.langchain.com/public/185adaca-94fd-4c31-9705-e421a5c1f641/r
+- **Failed trace** (intentional `RuntimeError` inside `decision_agent` before scheduling/commit): https://aws.smith.langchain.com/public/7275c28b-8a94-4e64-b01e-7bec8e9c9b9f/r
 
-Then run:
-
-```powershell
-python -m scripts.trace_demo
-```
-
-The script executes one successful confirmation and one intentional pre-scheduling `RuntimeError`, flushes both runs, reads back the real uploaded run records, and prints their actual URLs. No fabricated URLs are included.
+To reproduce with your own account, configure `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, and (if non-US GCP) `LANGSMITH_ENDPOINT` in `.env`, then run `python -m scripts.trace_demo`.
 
 ## 16. Known Limitations
 
-- **Credentials status:** live Gemini (`gemini-3.5-flash-lite` via Google's OpenAI-compatible endpoint) is verified end-to-end (`docs/live-gemini-verification.json`). LangSmith tracing still needs a valid key with workspace permissions (`403 Forbidden` returned on US and EU endpoints).
+- **Live integrations verified:** Google Gemini (`gemini-3.5-flash-lite` via OpenAI-compatible endpoint) structured extraction and grounded RAG (`docs/live-gemini-verification.json`), Docker Compose PostgreSQL 16 + MongoDB 7 (`docs/live-sql-output.txt`, `docs/live-mongo-output.txt`), and both real LangSmith traces on AWS US (`docs/langsmith-traces.json`).
 - Simulated text/DTMF turns per run; no live PSTN calls or streaming STT/TTS.
 - Lexical retrieval rather than multilingual embeddings (appropriate for the 6-item FAQ).
 - Global PostgreSQL advisory lock (`pg_advisory_xact_lock(719381)`) serializes writes for simplicity.

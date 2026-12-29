@@ -1,0 +1,160 @@
+{
+  "success": {
+    "run_id": "53b83bbc-a800-449b-905a-1da3173a94f7",
+    "status": "success",
+    "has_error": false,
+    "error_preview": null,
+    "share_url": "https://aws.smith.langchain.com/public/185adaca-94fd-4c31-9705-e421a5c1f641/r",
+    "workspace_url": "https://aws.smith.langchain.com/o/e01d98d7-fc93-4b9d-a5e8-d47026910722/projects/p/94619515-2507-41ca-92af-29ba29371515/r/53b83bbc-a800-449b-905a-1da3173a94f7?poll=true",
+    "spans": [
+      {
+        "name": "RunnableCallable",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "decision_agent",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "PydanticToolsParser",
+        "type": "parser",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "ChatOpenAI",
+        "type": "llm",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "ChatPromptTemplate",
+        "type": "prompt",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "RunnableSequence",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "detail_agent",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "RunnableCallable",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "calling_agent",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "LangGraph",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "RepairFlow confirmation run",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "RepairFlow success demo",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      }
+    ]
+  },
+  "failure": {
+    "run_id": "3287b809-fc7e-4337-90c4-0dcf9aa0d348",
+    "status": "error",
+    "has_error": true,
+    "error_preview": "RuntimeError('Intentional synthetic failure before scheduling; trace/rollback demonstration.')\n\nTraceback (most recent call last):\n  File \"D:\\Ai-demo\\scripts\\trace_demo.py\", line 2",
+    "share_url": "https://aws.smith.langchain.com/public/7275c28b-8a94-4e64-b01e-7bec8e9c9b9f/r",
+    "workspace_url": "https://aws.smith.langchain.com/o/e01d98d7-fc93-4b9d-a5e8-d47026910722/projects/p/94619515-2507-41ca-92af-29ba29371515/r/3287b809-fc7e-4337-90c4-0dcf9aa0d348?poll=true",
+    "spans": [
+      {
+        "name": "decision_agent",
+        "type": "chain",
+        "status": "error",
+        "has_error": true
+      },
+      {
+        "name": "PydanticToolsParser",
+        "type": "parser",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "ChatOpenAI",
+        "type": "llm",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "ChatPromptTemplate",
+        "type": "prompt",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "RunnableSequence",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "detail_agent",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "RunnableCallable",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "calling_agent",
+        "type": "chain",
+        "status": "success",
+        "has_error": false
+      },
+      {
+        "name": "LangGraph",
+        "type": "chain",
+        "status": "error",
+        "has_error": true
+      },
+      {
+        "name": "RepairFlow confirmation run",
+        "type": "chain",
+        "status": "error",
+        "has_error": true
+      },
+      {
+        "name": "RepairFlow failure demo",
+        "type": "chain",
+        "status": "error",
+        "has_error": true
+      }
+    ]
+  }
+}

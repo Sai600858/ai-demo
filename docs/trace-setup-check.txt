@@ -1,1 +1,4 @@
-Set LANGSMITH_API_KEY and LANGSMITH_TRACING=true in .env before running. No traces created.
+success: https://aws.smith.langchain.com/public/185adaca-94fd-4c31-9705-e421a5c1f641/r (status=success, error=False)
+failure: https://aws.smith.langchain.com/public/7275c28b-8a94-4e64-b01e-7bec8e9c9b9f/r (status=error, error=True)
+endpoint: https://aws.api.smith.langchain.com
+project: repairflow-ai
